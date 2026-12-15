@@ -143,6 +143,50 @@
             gap: 25px;
         }
 
+        .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .pagination button {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #333;
+            transition: all 0.2s;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: #764ba2;
+            color: white;
+            border-color: #764ba2;
+        }
+
+        .pagination button.active {
+            background: #764ba2;
+            color: white;
+            border-color: #764ba2;
+            font-weight: bold;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pagination .page-info {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0 10px;
+        }
+
         .product-card {
             background: white;
             border-radius: 15px;
@@ -1194,6 +1238,7 @@
         <div class="products-grid" id="productsGrid">
             <div class="loading">Cargando productos...</div>
         </div>
+        <div class="pagination" id="pagination"></div>
     </div>
 
     <!-- Icono del carrito -->

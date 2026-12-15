@@ -13,6 +13,8 @@ let cart = []; // Carrito de compras
 let sellerInfo = {}; // Información del vendedor
 let vendedoresData = {}; // Datos de vendedores del JSON
 let sellerStats = {}; // Estadísticas de pedidos por vendedor
+let currentPage = 1;
+const ITEMS_PER_PAGE = 48;
 
 // Función para convertir enlaces de Google Drive a URLs de thumbnail
 function convertGoogleDriveUrl(url) {
@@ -186,6 +188,8 @@ async function cargarDatos() {
         });
 
         console.log(`Productos activos:`, allProducts.length);
+        // ID estable por producto (persiste entre renders/filtros/paginas)
+        allProducts.forEach((p, i) => { p._pid = 'p' + i; });
         filteredProducts = [...allProducts];
         
         // Extraer categorías únicas
@@ -283,7 +287,14 @@ function renderProducts() {
         return;
     }
 
-    productsGrid.innerHTML = filteredProducts.map(product => {
+    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const pageItems = filteredProducts.slice(
+        (currentPage - 1) * ITEMS_PER_PAGE,
+        currentPage * ITEMS_PER_PAGE
+    );
+
+    productsGrid.innerHTML = pageItems.map(product => {
         const keys = Object.keys(product);
         
         // Buscar categoría
@@ -429,8 +440,8 @@ function renderProducts() {
             }
         }
 
-        // Generar ID único para el producto y guardar sus datos
-        const productCardId = `product-card-${Math.random().toString(36).substr(2, 9)}`;
+        // Generar ID único y estable para el producto y guardar sus datos
+        const productCardId = product._pid || `product-card-${Math.random().toString(36).substr(2, 9)}`;
         productsData[productCardId] = {
             id: productCardId,
             name: product[nameKey] || 'Sin nombre',
@@ -460,10 +471,49 @@ function renderProducts() {
             </div>
         `;
     }).join('');
+
+    renderPagination(totalPages);
 }
+
+// Renderizar controles de paginación
+function renderPagination(totalPages) {
+    const el = document.getElementById('pagination');
+    if (!el) return;
+    if (totalPages <= 1) {
+        el.innerHTML = '';
+        return;
+    }
+
+    // Ventana de páginas alrededor de la actual
+    let pages = [];
+    const win = 2;
+    for (let p = Math.max(1, currentPage - win); p <= Math.min(totalPages, currentPage + win); p++) {
+        pages.push(p);
+    }
+
+    let html = `<button ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">&#10094; Anterior</button>`;
+    if (pages[0] > 1) html += `<button onclick="goToPage(1)">1</button><span class="page-info">…</span>`;
+    pages.forEach(p => {
+        html += `<button class="${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+    });
+    if (pages[pages.length - 1] < totalPages) html += `<span class="page-info">…</span><button onclick="goToPage(${totalPages})">${totalPages}</button>`;
+    html += `<button ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">Siguiente &#10095;</button>`;
+    html += `<span class="page-info">Página ${currentPage} de ${totalPages}</span>`;
+    el.innerHTML = html;
+}
+
+window.goToPage = function(page) {
+    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    renderProducts();
+    updateStats();
+    window.scrollTo({ top: document.querySelector('.products-grid').offsetTop - 120, behavior: 'smooth' });
+};
 
 // Filtrar por categoría
 function filterByCategory(category) {
+    currentPage = 1;
     if (category === 'all') {
         filteredProducts = [...allProducts];
     } else {
@@ -495,6 +545,7 @@ function filterByCategory(category) {
 
 // Filtrar por búsqueda
 function filterBySearch(searchTerm) {
+    currentPage = 1;
     const selectedCategory = categorySelect ? categorySelect.value : 'all';
 
     let productsToFilter = selectedCategory === 'all' ? [...allProducts] :
@@ -523,7 +574,8 @@ function filterBySearch(searchTerm) {
 
 // Actualizar estadísticas
 function updateStats() {
-    stats.textContent = `Mostrando ${filteredProducts.length} de ${allProducts.length} productos activos`;
+    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+    stats.textContent = `Página ${currentPage} de ${totalPages} — ${filteredProducts.length} de ${allProducts.length} productos activos`;
 }
 
 // Event listeners
@@ -711,6 +763,17 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
+// Persistencia del carrito en localStorage
+function saveCart() {
+    try { localStorage.setItem('tiendaCart', JSON.stringify(cart)); } catch (e) {}
+}
+function loadCart() {
+    try {
+        const data = localStorage.getItem('tiendaCart');
+        if (data) cart = JSON.parse(data) || [];
+    } catch (e) { cart = []; }
+}
+
 // Funciones del carrito
 window.addToCart = function(productCardId) {
     const product = productsData[productCardId];
@@ -732,12 +795,15 @@ window.addToCart = function(productCardId) {
     }
 
     updateCartCount();
+    saveCart();
+    renderCart();
     showNotification('Producto agregado al carrito');
 };
 
 window.removeFromCart = function(productCardId) {
     cart = cart.filter(item => item.id !== productCardId);
     updateCartCount();
+    saveCart();
     renderCart();
 };
 
@@ -750,9 +816,10 @@ window.updateQuantity = function(productCardId, change) {
     if (item.quantity <= 0) {
         removeFromCart(productCardId);
     } else {
+        saveCart();
         renderCart();
     }
-    
+
     updateCartCount();
 };
 
@@ -780,6 +847,7 @@ window.clearCart = function() {
     if (confirm('¿Estás seguro de vaciar el carrito?')) {
         cart = [];
         updateCartCount();
+        saveCart();
         renderCart();
     }
 };
@@ -887,9 +955,15 @@ function populateSellerSelect() {
                 phone: selectedOption.dataset.phone,
                 email: selectedOption.dataset.email
             };
+            try { localStorage.setItem('tiendaSeller', sellerInfo.id); } catch (e) {}
             renderCart();
         }
     };
+
+    // Restaurar vendedor previamente seleccionado
+    if (sellerInfo && sellerInfo.id) {
+        sellerSelect.value = sellerInfo.id;
+    }
 }
 
 window.showNotification = function(message) {
@@ -1154,8 +1228,24 @@ document.addEventListener('keydown', function(event) {
 // Inicializar
 async function inicializar() {
     loadSellerStats();
+    loadCart();
+    updateCartCount();
     await cargarVendedores();
     detectSellerInfo();
+    // Si la URL no trae vendedor, restaurar el último seleccionado
+    if (!sellerInfo.id) {
+        try {
+            const sid = localStorage.getItem('tiendaSeller');
+            if (sid) {
+                if (sid === 'default' && vendedoresData.default) {
+                    sellerInfo = { id: 'default', name: vendedoresData.default.nombre, phone: vendedoresData.default.telefono };
+                } else {
+                    const v = (vendedoresData.vendedores || []).find(x => x.id === sid);
+                    if (v) sellerInfo = { id: v.id, name: v.nombre, phone: v.telefono, email: v.email, ciudad: v.ciudad };
+                }
+            }
+        } catch (e) {}
+    }
     cargarDatos();
     checkAdminAccess();
 }
