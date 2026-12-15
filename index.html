@@ -11,11 +11,121 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --gold: #B8860B;
+            --gold-light: #D4A72C;
+            --dark: #1F2937;
+            --bg: #F4F5F7;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bg);
+            color: #1F2937;
             min-height: 100vh;
-            padding: 20px;
+        }
+
+        /* Barra superior */
+        .topbar {
+            background: var(--dark);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+        }
+
+        .topbar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--gold-light);
+        }
+
+        .brand-tag {
+            font-size: 0.75rem;
+            opacity: 0.75;
+        }
+
+        .topbar-info {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            text-align: right;
+        }
+
+        /* Hero / banners */
+        .hero {
+            max-width: 1400px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+
+        .hero-banner {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            min-height: 220px;
+            background: linear-gradient(120deg, #1F2937 0%, #4a3b12 55%, #B8860B 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .hero-banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .hero-banner img.active {
+            opacity: 1;
+            position: relative;
+        }
+
+        .hero-banner a {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        .hero-default {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .hero-default h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .hero-default p {
+            opacity: 0.85;
+            font-size: 1rem;
         }
 
         .container {
@@ -75,8 +185,8 @@
 
         .search-box input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #B8860B;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
         }
 
         .category-filter {
@@ -98,11 +208,11 @@
         .category-select {
             width: 100%;
             padding: 15px 45px 15px 20px;
-            border: 2px solid #667eea;
+            border: 2px solid #B8860B;
             border-radius: 10px;
             font-size: 1rem;
             font-weight: 600;
-            color: #667eea;
+            color: #B8860B;
             background: white;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -113,8 +223,8 @@
 
         .category-select:focus {
             outline: none;
-            border-color: #764ba2;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #D4A72C;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
         }
 
         .category-select option {
@@ -128,13 +238,13 @@
             top: 50%;
             transform: translateY(-50%);
             pointer-events: none;
-            color: #667eea;
+            color: #B8860B;
             font-size: 14px;
             transition: all 0.3s ease;
         }
 
         .category-select-wrapper:hover .category-select-arrow {
-            color: #764ba2;
+            color: #D4A72C;
         }
 
         .products-grid {
@@ -164,15 +274,15 @@
         }
 
         .pagination button:hover:not(:disabled) {
-            background: #764ba2;
+            background: #D4A72C;
             color: white;
-            border-color: #764ba2;
+            border-color: #D4A72C;
         }
 
         .pagination button.active {
-            background: #764ba2;
+            background: #D4A72C;
             color: white;
-            border-color: #764ba2;
+            border-color: #D4A72C;
             font-weight: bold;
         }
 
@@ -189,9 +299,10 @@
 
         .product-card {
             background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #ECEEF1;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
             transition: all 0.3s ease;
             cursor: pointer;
             display: flex;
@@ -199,8 +310,9 @@
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(184, 134, 11, 0.18);
+            border-color: #E8D9B0;
         }
 
         .product-image {
@@ -310,7 +422,7 @@
         .product-category {
             display: inline-block;
             padding: 5px 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
             color: white;
             border-radius: 20px;
             font-size: 0.8rem;
@@ -330,7 +442,7 @@
         .product-price {
             font-size: 1.5rem;
             font-weight: 800;
-            color: #667eea;
+            color: #B8860B;
             margin-bottom: 10px;
         }
 
@@ -361,17 +473,17 @@
 
         .loading {
             text-align: center;
-            color: white;
+            color: #4B5563;
             font-size: 1.5rem;
             padding: 50px;
         }
 
         .no-results {
             text-align: center;
-            color: white;
+            color: #4B5563;
             font-size: 1.2rem;
             padding: 50px;
-            background: rgba(255,255,255,0.1);
+            background: #fff;
             border-radius: 15px;
         }
 
@@ -581,7 +693,7 @@
         .modal-category {
             display: inline-block;
             padding: 8px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
             color: white;
             border-radius: 25px;
             font-size: 0.9rem;
@@ -600,7 +712,7 @@
         .modal-price {
             font-size: 2rem;
             font-weight: 800;
-            color: #667eea;
+            color: #B8860B;
             margin-bottom: 20px;
         }
 
@@ -642,12 +754,12 @@
         }
 
         .modal-video-error a {
-            color: #667eea;
+            color: #B8860B;
             text-decoration: underline;
         }
 
         .modal-video-error a:hover {
-            color: #764ba2;
+            color: #D4A72C;
         }
 
         .modal-details {
@@ -747,7 +859,7 @@
             right: 30px;
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -836,7 +948,7 @@
         }
 
         .cart-item-price {
-            color: #667eea;
+            color: #B8860B;
             font-weight: 700;
         }
 
@@ -899,7 +1011,7 @@
         }
 
         .cart-total span {
-            color: #667eea;
+            color: #B8860B;
             font-weight: 800;
         }
 
@@ -951,7 +1063,7 @@
         .add-to-cart-btn {
             width: 100%;
             padding: 12px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
             color: white;
             border: none;
             border-radius: 8px;
@@ -968,7 +1080,7 @@
 
         .add-to-cart-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(184, 134, 11, 0.4);
         }
 
         .add-to-cart-btn svg {
@@ -997,7 +1109,7 @@
             padding: 12px;
             background: white;
             border-radius: 8px;
-            border: 2px solid #667eea;
+            border: 2px solid #B8860B;
         }
 
         .seller-label {
@@ -1024,14 +1136,14 @@
 
         .seller-select:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #B8860B;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
         }
 
         .change-seller-btn {
             background: none;
             border: none;
-            color: #667eea;
+            color: #B8860B;
             cursor: pointer;
             font-size: 0.9rem;
             text-decoration: underline;
@@ -1040,7 +1152,7 @@
         }
 
         .change-seller-btn:hover {
-            color: #764ba2;
+            color: #D4A72C;
         }
 
         .customer-name-section {
@@ -1068,8 +1180,8 @@
 
         .customer-name-input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #B8860B;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
         }
 
         .customer-name-input::placeholder {
@@ -1082,7 +1194,7 @@
             left: 30px;
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
             border-radius: 50%;
             display: none; /* Oculto por defecto */
             align-items: center;
@@ -1165,7 +1277,7 @@
 
         .stats-count {
             font-weight: 700;
-            color: #667eea;
+            color: #B8860B;
             font-size: 1.2rem;
         }
 
@@ -1177,7 +1289,7 @@
 
         .btn-export {
             padding: 12px 24px;
-            background: #667eea;
+            background: #B8860B;
             color: white;
             border: none;
             border-radius: 8px;
@@ -1188,7 +1300,7 @@
         }
 
         .btn-export:hover {
-            background: #764ba2;
+            background: #D4A72C;
             transform: translateY(-2px);
         }
 
@@ -1211,13 +1323,26 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Catálogo de Productos</h1>
-           
-            <p id="sheetInfo" style="font-size: 0.9rem; margin-top: 10px; opacity: 0.8;"></p>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-name">Dorado Store</span>
+                <span class="brand-tag">Catálogo de productos</span>
+            </div>
+            <div class="topbar-info" id="sheetInfo"></div>
         </div>
+    </header>
 
+    <div class="hero" id="hero">
+        <div class="hero-banner" id="heroBanner">
+            <div class="hero-default">
+                <h2>Dorado Store</h2>
+                <p>Encuentra los mejores productos al mejor precio</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
         <div class="filters">
             <div class="search-box">
                 <input type="search" id="searchInput" placeholder="Buscar productos...">

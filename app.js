@@ -1238,8 +1238,40 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
+// Banners del hero (banners.json: [{"src":"imagen.jpg","link":"https://...","alt":"..."}])
+let banners = [];
+let bannerTimer = null;
+let bannerIdx = 0;
+
+async function cargarBanners() {
+    try {
+        const r = await fetch('banners.json');
+        if (r.ok) banners = await r.json();
+    } catch (e) { banners = []; }
+    renderBanners();
+}
+
+function renderBanners() {
+    const hero = document.getElementById('heroBanner');
+    if (!hero || !Array.isArray(banners) || banners.length === 0) return;
+
+    hero.innerHTML = banners.map((b, i) => `
+        <img src="${b.src || b.imagen || ''}" alt="${b.alt || ''}" class="${i === 0 ? 'active' : ''}">
+        ${b.link ? `<a href="${b.link}" target="_blank" rel="noopener"></a>` : ''}
+    `).join('');
+
+    if (banners.length > 1) {
+        const imgs = hero.querySelectorAll('img');
+        bannerTimer = setInterval(() => {
+            bannerIdx = (bannerIdx + 1) % banners.length;
+            imgs.forEach((img, i) => img.classList.toggle('active', i === bannerIdx));
+        }, 5000);
+    }
+}
+
 // Inicializar
 async function inicializar() {
+    cargarBanners();
     loadSellerStats();
     loadCart();
     updateCartCount();
