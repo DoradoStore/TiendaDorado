@@ -229,8 +229,19 @@ async function cargarDatos() {
         }
 
         renderCategories();
-        renderProducts();
-        updateStats();
+
+        // Restaurar categoría y búsqueda guardadas
+        const savedCat = localStorage.getItem('tiendaCat') || 'all';
+        const savedSearch = localStorage.getItem('tiendaSearch') || '';
+        const catValida = [...categorySelect.options].some(o => o.value === savedCat) ? savedCat : 'all';
+        if (catValida !== 'all' || savedSearch) {
+            categorySelect.value = catValida;
+            searchInput.value = savedSearch;
+            filterByCategory(catValida);
+        } else {
+            renderProducts();
+            updateStats();
+        }
 
     } catch (error) {
         console.error("Error al cargar los datos:", error);
@@ -272,6 +283,7 @@ function renderCategories() {
 
     // Event listener para el cambio de categoría
     categorySelect.addEventListener('change', (e) => {
+        try { localStorage.setItem('tiendaCat', e.target.value); } catch (err) {}
         filterByCategory(e.target.value);
     });
 }
@@ -580,6 +592,7 @@ function updateStats() {
 
 // Event listeners
 searchInput.addEventListener('input', (e) => {
+    try { localStorage.setItem('tiendaSearch', e.target.value); } catch (err) {}
     const searchTerm = e.target.value.toLowerCase();
     filterBySearch(searchTerm);
 });
