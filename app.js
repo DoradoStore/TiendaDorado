@@ -468,7 +468,7 @@ function renderProducts() {
         return `
             <div class="product-card" onclick="openModal('${productCardId}')">
                 ${imagesHTML}
-                <span class="product-category">${category}</span>
+                <span class="product-category"${categoriaColorStyle(category)}>${category}</span>
                 <h3 class="product-name">${product[nameKey] || 'Sin nombre'}</h3>
                 ${formattedPrice ? `<div class="product-price">${formattedPrice}</div>` : ''}
                 ${description ? `<p class="product-description">${description}</p>` : ''}
@@ -1238,6 +1238,49 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
+// Config de tienda: nombre, logo y colores por categoria (tienda.json)
+let tiendaConfig = { nombre: 'Dorado Store', logo: '', categorias: {} };
+
+async function cargarConfig() {
+    try {
+        const r = await fetch('tienda.json');
+        if (r.ok) {
+            const data = await r.json();
+            tiendaConfig = Object.assign(tiendaConfig, data);
+        }
+    } catch (e) {}
+    aplicarConfig();
+}
+
+function aplicarConfig() {
+    if (tiendaConfig.nombre) {
+        const el = document.getElementById('brandName');
+        if (el) el.textContent = tiendaConfig.nombre;
+        document.title = tiendaConfig.nombre + ' — Catálogo';
+    }
+    if (tiendaConfig.logo) {
+        const img = document.getElementById('brandLogo');
+        if (img) {
+            img.src = tiendaConfig.logo;
+            img.style.display = 'inline-block';
+            img.onerror = () => { img.style.display = 'none'; };
+        }
+    }
+}
+
+// Devuelve style inline si la categoria tiene color configurado
+function categoriaColorStyle(category) {
+    if (!category || !tiendaConfig.categorias) return '';
+    const cats = tiendaConfig.categorias;
+    let c = cats[category];
+    if (!c) {
+        const key = Object.keys(cats).find(k =>
+            k.toLowerCase() === String(category).trim().toLowerCase());
+        if (key) c = cats[key];
+    }
+    return c ? ` style="background:${c}"` : '';
+}
+
 // Banners del hero (banners.json: [{"src":"imagen.jpg","link":"https://...","alt":"..."}])
 let banners = [];
 let bannerTimer = null;
@@ -1271,6 +1314,7 @@ function renderBanners() {
 
 // Inicializar
 async function inicializar() {
+    cargarConfig();
     cargarBanners();
     loadSellerStats();
     loadCart();
