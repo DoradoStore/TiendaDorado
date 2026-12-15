@@ -137,7 +137,9 @@ async function cargarDatos() {
         // Leer todas las hojas
         allProducts = [];
 
+        const ocultos = (tiendaConfig.catalogos_ocultos || []).map(s => String(s).trim().toLowerCase());
         workbook.SheetNames.forEach(sheetName => {
+            if (ocultos.includes(sheetName.trim().toLowerCase())) return;
             const sheet = workbook.Sheets[sheetName];
             const data = XLSX.utils.sheet_to_json(sheet);
 
@@ -150,6 +152,7 @@ async function cargarDatos() {
                 if (row.categoria) {
                     row.categoria = row.categoria.trim();
                 }
+                row._hoja = sheetName;
             });
 
             allProducts = allProducts.concat(data);
@@ -1314,7 +1317,7 @@ function renderBanners() {
 
 // Inicializar
 async function inicializar() {
-    cargarConfig();
+    await cargarConfig();
     cargarBanners();
     loadSellerStats();
     loadCart();

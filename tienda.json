@@ -1,15 +1,17 @@
 {
   "nombre": "Dorado Store",
   "logo": "",
+  "catalogos_ocultos": ["Navidad"],
   "categorias": {
     "Hogar y Mascotas": "#2E7D32",
     "Cocina": "#EF6C00",
     "Belleza y Salud": "#AD1457",
-    "Relojes, Audifonos, Herramientas y Paneles de luz": "#1565C0",
+    "Audifonos y Reloges": "#1565C0",
     "Jugueteria": "#6A1B9A",
     "Motos y Accesorios": "#455A64",
-    "Entretenimiento y teclados": "#00838F",
+    "Tecnologia y Teclados": "#00838F",
     "Parlantes y Linternas": "#F9A825",
-    "Perfumeria y Maquillaje": "#880E4F"
+    "Perfumeria y Maquillaje": "#880E4F",
+    "Navidad": "#B71C1C"
   }
 }
