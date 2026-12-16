@@ -122,6 +122,7 @@ const categoryFilter = document.getElementById('categoryFilter');
 const categorySelect = document.getElementById('categorySelect');
 const stats = document.getElementById('stats');
 const sheetInfo = document.getElementById('sheetInfo');
+const sortSelect = document.getElementById('sortSelect');
 
 // Cargar datos del Google Sheet
 async function cargarDatos() {
@@ -241,6 +242,7 @@ async function cargarDatos() {
             categorySelect.value = catValida;
             searchInput.value = savedSearch;
             filterByCategory(catValida);
+            setActiveCategory(catValida);
         } else {
             renderProducts();
             updateStats();
@@ -257,18 +259,35 @@ async function cargarDatos() {
     }
 }
 
-// Renderizar selector de categorías
+// Renderizar selector de categorías (dropdown + sidebar)
 function renderCategories() {
     const categoryArray = Array.from(categories).filter(c =>
         c &&
         c !== '' &&
         !String(c).startsWith('__') &&
         !String(c).toLowerCase().includes('empty')
-    );
+    ).sort((a, b) => String(a).localeCompare(String(b), 'es'));
 
     // Limpiar opciones existentes (excepto "Todos")
     while (categorySelect.options.length > 1) {
         categorySelect.remove(1);
+    }
+
+    // Sidebar
+    const catList = document.getElementById('categoryList');
+    if (catList) {
+        catList.querySelectorAll('li[data-cat]:not([data-cat="all"]').forEach(li => li.remove());
+        categoryArray.forEach(category => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'cat-link';
+            a.dataset.cat = category;
+            a.textContent = category;
+            a.onclick = () => { selectCategory(category); return false; };
+            li.appendChild(a);
+            catList.appendChild(li);
+        });
     }
 
     if (categoryArray.length === 0) {
@@ -288,8 +307,26 @@ function renderCategories() {
     categorySelect.addEventListener('change', (e) => {
         try { localStorage.setItem('tiendaCat', e.target.value); } catch (err) {}
         filterByCategory(e.target.value);
+        setActiveCategory(e.target.value);
     });
 }
+
+// Marcar categoría activa en el sidebar
+function setActiveCategory(cat) {
+    const catList = document.getElementById('categoryList');
+    if (!catList) return;
+    catList.querySelectorAll('.cat-link').forEach(a => {
+        a.classList.toggle('active', a.dataset.cat === String(cat));
+    });
+}
+
+// Selección de categoría desde el sidebar
+window.selectCategory = function(cat) {
+    categorySelect.value = cat;
+    try { localStorage.setItem('tiendaCat', cat); } catch (err) {}
+    filterByCategory(cat);
+    setActiveCategory(cat);
+};
 
 // Renderizar productos
 function renderProducts() {
@@ -304,7 +341,8 @@ function renderProducts() {
 
     const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
     if (currentPage > totalPages) currentPage = totalPages;
-    const pageItems = filteredProducts.slice(
+    const sortedItems = sortItems(filteredProducts);
+    const pageItems = sortedItems.slice(
         (currentPage - 1) * ITEMS_PER_PAGE,
         currentPage * ITEMS_PER_PAGE
     );
@@ -471,23 +509,56 @@ function renderProducts() {
         return `
             <div class="product-card" onclick="openModal('${productCardId}')">
                 ${imagesHTML}
-                <span class="product-category"${categoriaColorStyle(category)}>${category}</span>
                 <h3 class="product-name">${product[nameKey] || 'Sin nombre'}</h3>
+                <span class="product-category">${category}</span>
                 ${formattedPrice ? `<div class="product-price">${formattedPrice}</div>` : ''}
-                ${description ? `<p class="product-description">${description}</p>` : ''}
                 <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart('${productCardId}')">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="9" cy="21" r="1"></circle>
                         <circle cx="20" cy="21" r="1"></circle>
                         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                     </svg>
-                    Agregar al Carrito
+                    Añadir al carrito
                 </button>
             </div>
         `;
     }).join('');
 
     renderPagination(totalPages);
+}
+
+// Buscar un campo del producto por palabras clave
+function productField(product, words) {
+    const key = Object.keys(product).find(k =>
+        words.some(w => k.toLowerCase().includes(w))
+    );
+    return key ? product[key] : null;
+}
+
+// Ordenar productos según el selector "Ordenar por"
+function sortItems(items) {
+    const mode = sortSelect ? sortSelect.value : 'default';
+    if (mode === 'default') return items;
+
+    const priceOf = p => {
+        const raw = productField(p, ['precio', 'price', 'valor']);
+        const n = parseFloat(String(raw ?? '').replace(/[$,]/g, '').trim());
+        return isNaN(n) ? null : n;
+    };
+    const nameOf = p => String(productField(p, ['nombre', 'name', 'producto', 'product']) ?? '').toLowerCase();
+    const cmpPrice = (a, b) => {
+        const pa = priceOf(a), pb = priceOf(b);
+        if (pa === null && pb === null) return 0;
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        return pa - pb;
+    };
+
+    const sorted = [...items];
+    if (mode === 'price-asc') sorted.sort(cmpPrice);
+    else if (mode === 'price-desc') sorted.sort((a, b) => cmpPrice(b, a));
+    else if (mode === 'name') sorted.sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'es'));
+    return sorted;
 }
 
 // Renderizar controles de paginación
@@ -599,6 +670,14 @@ searchInput.addEventListener('input', (e) => {
     const searchTerm = e.target.value.toLowerCase();
     filterBySearch(searchTerm);
 });
+
+if (sortSelect) {
+    sortSelect.addEventListener('change', () => {
+        currentPage = 1;
+        renderProducts();
+        updateStats();
+    });
+}
 
 // Funciones globales para el carrusel
 window.moveCarousel = function(carouselId, direction) {

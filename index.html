@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo de Productos</title>
+    <title>Dorado Store — Catálogo de Productos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,27 +15,31 @@
         }
 
         :root {
-            --gold: #B8860B;
-            --gold-light: #D4A72C;
-            --dark: #1F2937;
-            --bg: #F4F5F7;
+            --gold: #ED1C24;
+            --gold-light: #ED1C24;
+            --accent-dark: #B30F1B;
+            --dark: #262728;
+            --bg: #FFFFFF;
+            --text: #404040;
+            --border: #E5E5E5;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg);
-            color: #1F2937;
+            color: var(--text);
             min-height: 100vh;
         }
 
         /* Barra superior */
         .topbar {
-            background: var(--dark);
-            color: #fff;
+            background: #fff;
+            color: var(--text);
             position: sticky;
             top: 0;
             z-index: 200;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
         }
 
         .topbar-inner {
@@ -65,19 +72,19 @@
 
         .brand-name {
             font-size: 1.4rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: 0.5px;
-            color: var(--gold-light);
+            color: var(--dark);
         }
 
         .brand-tag {
             font-size: 0.75rem;
-            opacity: 0.75;
+            color: #888;
         }
 
         .topbar-info {
             font-size: 0.85rem;
-            opacity: 0.85;
+            color: #888;
             text-align: right;
         }
 
@@ -93,7 +100,7 @@
             border-radius: 18px;
             overflow: hidden;
             min-height: 220px;
-            background: linear-gradient(120deg, #1F2937 0%, #4a3b12 55%, #B8860B 100%);
+            background: linear-gradient(120deg, #262728 0%, #4a1013 55%, #ED1C24 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -166,12 +173,12 @@
 
         .filters {
             background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 30px;
+            padding: 15px 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
             display: flex;
-            gap: 20px;
+            gap: 15px;
             flex-wrap: wrap;
             align-items: center;
             width: 100%;
@@ -187,17 +194,18 @@
 
         .search-box input {
             width: 100%;
-            padding: 15px 20px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
         }
 
         .search-box input:focus {
             outline: none;
-            border-color: #B8860B;
-            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+            border-color: #ED1C24;
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
         }
 
         .category-filter {
@@ -219,11 +227,11 @@
         .category-select {
             width: 100%;
             padding: 15px 45px 15px 20px;
-            border: 2px solid #B8860B;
+            border: 2px solid #ED1C24;
             border-radius: 10px;
             font-size: 1rem;
             font-weight: 600;
-            color: #B8860B;
+            color: #ED1C24;
             background: white;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -234,8 +242,8 @@
 
         .category-select:focus {
             outline: none;
-            border-color: #D4A72C;
-            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+            border-color: #ED1C24;
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
         }
 
         .category-select option {
@@ -249,13 +257,13 @@
             top: 50%;
             transform: translateY(-50%);
             pointer-events: none;
-            color: #B8860B;
+            color: #ED1C24;
             font-size: 14px;
             transition: all 0.3s ease;
         }
 
         .category-select-wrapper:hover .category-select-arrow {
-            color: #D4A72C;
+            color: #ED1C24;
         }
 
         .products-grid {
@@ -285,15 +293,15 @@
         }
 
         .pagination button:hover:not(:disabled) {
-            background: #D4A72C;
+            background: #ED1C24;
             color: white;
-            border-color: #D4A72C;
+            border-color: #ED1C24;
         }
 
         .pagination button.active {
-            background: #D4A72C;
+            background: #ED1C24;
             color: white;
-            border-color: #D4A72C;
+            border-color: #ED1C24;
             font-weight: bold;
         }
 
@@ -310,37 +318,36 @@
 
         .product-card {
             background: white;
-            border: 1px solid #ECEEF1;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.2s ease;
             cursor: pointer;
             display: flex;
             flex-direction: column;
         }
 
         .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(184, 134, 11, 0.18);
-            border-color: #E8D9B0;
+            border-color: #ED1C24;
+            box-shadow: 0 4px 16px rgba(237, 28, 36, 0.12);
         }
 
         .product-image {
             width: 100%;
             height: 200px;
             object-fit: contain;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            background: #f5f5f5;
+            margin: -16px -16px 12px;
+            background: #FAFAFA;
+            border-radius: 8px 8px 0 0;
         }
 
         /* Carrusel */
         .carousel {
             position: relative;
-            margin-bottom: 15px;
-            border-radius: 10px;
+            margin: -16px -16px 12px;
             overflow: hidden;
+            background: #FAFAFA;
+            border-radius: 8px 8px 0 0;
         }
 
         .carousel-inner {
@@ -431,29 +438,28 @@
         }
 
         .product-category {
-            display: inline-block;
-            padding: 5px 15px;
-            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
-            color: white;
-            border-radius: 20px;
-            font-size: 0.8rem;
+            display: block;
+            color: #ED1C24;
+            font-size: 0.75rem;
             font-weight: 600;
-            margin-bottom: 15px;
-            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
         }
 
         .product-name {
-            font-size: 1.3rem;
-            font-weight: 700;
+            font-size: 1rem;
+            font-weight: 600;
             color: #333;
-            margin-bottom: 10px;
-            line-height: 1.3;
+            margin-bottom: 6px;
+            line-height: 1.35;
+            min-height: 2.6em;
         }
 
         .product-price {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #B8860B;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ED1C24;
             margin-bottom: 10px;
         }
 
@@ -541,6 +547,166 @@
 
             .product-image {
                 height: 180px;
+            }
+        }
+
+        /* Layout tienda: sidebar + contenido (estilo WooCommerce) */
+        .shop-layout {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 80px;
+        }
+
+        .sidebar-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ED1C24;
+        }
+
+        .cat-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cat-list li {
+            margin-bottom: 4px;
+        }
+
+        .cat-link {
+            display: block;
+            padding: 8px 10px;
+            color: #555;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 4px;
+            border-left: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .cat-link:hover {
+            color: #ED1C24;
+            background: #FFF5F5;
+        }
+
+        .cat-link.active {
+            color: #ED1C24;
+            font-weight: 700;
+            background: #FFF0F0;
+            border-left-color: #ED1C24;
+        }
+
+        .shop-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar .stats {
+            margin-bottom: 0;
+        }
+
+        .sort-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .sort-select {
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: #ED1C24;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--dark);
+            color: #fff;
+            margin-top: 50px;
+            padding: 35px 20px;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        .footer-inner strong {
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .shop-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .cat-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .cat-list li {
+                margin-bottom: 0;
+            }
+
+            .cat-link {
+                border-left: none;
+                border: 1px solid var(--border);
+                padding: 7px 14px;
+                font-size: 0.85rem;
+            }
+
+            .cat-link.active {
+                border-color: #ED1C24;
             }
         }
 
@@ -704,7 +870,7 @@
         .modal-category {
             display: inline-block;
             padding: 8px 20px;
-            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
+            background: linear-gradient(135deg, #B30F1B 0%, #ED1C24 100%);
             color: white;
             border-radius: 25px;
             font-size: 0.9rem;
@@ -723,7 +889,7 @@
         .modal-price {
             font-size: 2rem;
             font-weight: 800;
-            color: #B8860B;
+            color: #ED1C24;
             margin-bottom: 20px;
         }
 
@@ -765,12 +931,12 @@
         }
 
         .modal-video-error a {
-            color: #B8860B;
+            color: #ED1C24;
             text-decoration: underline;
         }
 
         .modal-video-error a:hover {
-            color: #D4A72C;
+            color: #ED1C24;
         }
 
         .modal-details {
@@ -870,7 +1036,7 @@
             right: 30px;
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
+            background: #ED1C24;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -959,7 +1125,7 @@
         }
 
         .cart-item-price {
-            color: #B8860B;
+            color: #ED1C24;
             font-weight: 700;
         }
 
@@ -1022,7 +1188,7 @@
         }
 
         .cart-total span {
-            color: #B8860B;
+            color: #ED1C24;
             font-weight: 800;
         }
 
@@ -1073,16 +1239,18 @@
         /* Botón agregar al carrito en tarjeta */
         .add-to-cart-btn {
             width: 100%;
-            padding: 12px 20px;
-            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
-            color: white;
+            padding: 10px 16px;
+            background: #ED1C24;
+            color: #fff;
             border: none;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 15px;
+            transition: all 0.2s ease;
+            margin-top: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1090,8 +1258,7 @@
         }
 
         .add-to-cart-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(184, 134, 11, 0.4);
+            background: #B30F1B;
         }
 
         .add-to-cart-btn svg {
@@ -1120,7 +1287,7 @@
             padding: 12px;
             background: white;
             border-radius: 8px;
-            border: 2px solid #B8860B;
+            border: 2px solid #ED1C24;
         }
 
         .seller-label {
@@ -1147,14 +1314,14 @@
 
         .seller-select:focus {
             outline: none;
-            border-color: #B8860B;
-            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+            border-color: #ED1C24;
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
         }
 
         .change-seller-btn {
             background: none;
             border: none;
-            color: #B8860B;
+            color: #ED1C24;
             cursor: pointer;
             font-size: 0.9rem;
             text-decoration: underline;
@@ -1163,7 +1330,7 @@
         }
 
         .change-seller-btn:hover {
-            color: #D4A72C;
+            color: #ED1C24;
         }
 
         .customer-name-section {
@@ -1191,8 +1358,8 @@
 
         .customer-name-input:focus {
             outline: none;
-            border-color: #B8860B;
-            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+            border-color: #ED1C24;
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
         }
 
         .customer-name-input::placeholder {
@@ -1205,7 +1372,7 @@
             left: 30px;
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #8a6d1f 0%, #B8860B 100%);
+            background: #ED1C24;
             border-radius: 50%;
             display: none; /* Oculto por defecto */
             align-items: center;
@@ -1288,7 +1455,7 @@
 
         .stats-count {
             font-weight: 700;
-            color: #B8860B;
+            color: #ED1C24;
             font-size: 1.2rem;
         }
 
@@ -1300,7 +1467,7 @@
 
         .btn-export {
             padding: 12px 24px;
-            background: #B8860B;
+            background: #ED1C24;
             color: white;
             border: none;
             border-radius: 8px;
@@ -1311,7 +1478,7 @@
         }
 
         .btn-export:hover {
-            background: #D4A72C;
+            background: #ED1C24;
             transform: translateY(-2px);
         }
 
@@ -1357,28 +1524,57 @@
     </div>
 
     <div class="container">
-        <div class="filters">
-            <div class="search-box">
-                <input type="search" id="searchInput" placeholder="Buscar productos...">
-              
-            </div>
-            <div class="category-filter" id="categoryFilter">
-                <div class="category-select-wrapper">
-                    <select class="category-select" id="categorySelect">
-                        <option value="all">Todos</option>
-                    </select>
-                    <span class="category-select-arrow">▼</span>
+        <div class="shop-layout">
+            <aside class="sidebar">
+                <div class="sidebar-box">
+                    <h3 class="sidebar-title">Categorías</h3>
+                    <ul class="cat-list" id="categoryList">
+                        <li><a href="#" class="cat-link active" data-cat="all" onclick="selectCategory('all'); return false;">Todos los productos</a></li>
+                    </ul>
                 </div>
+            </aside>
+
+            <div class="shop-main">
+                <div class="filters">
+                    <div class="search-box">
+                        <input type="search" id="searchInput" placeholder="Buscar productos...">
+                    </div>
+                    <div class="category-filter" id="categoryFilter">
+                        <div class="category-select-wrapper">
+                            <select class="category-select" id="categorySelect">
+                                <option value="all">Todos</option>
+                            </select>
+                            <span class="category-select-arrow">▼</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <div class="stats" id="stats">Cargando productos...</div>
+                    <div class="sort-box">
+                        <label for="sortSelect">Ordenar por:</label>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="default">Orden por defecto</option>
+                            <option value="price-asc">Precio: menor a mayor</option>
+                            <option value="price-desc">Precio: mayor a menor</option>
+                            <option value="name">Nombre A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <div class="loading">Cargando productos...</div>
+                </div>
+                <div class="pagination" id="pagination"></div>
             </div>
         </div>
-
-        <div class="stats" id="stats">Cargando productos...</div>
-
-        <div class="products-grid" id="productsGrid">
-            <div class="loading">Cargando productos...</div>
-        </div>
-        <div class="pagination" id="pagination"></div>
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <strong>Dorado Store</strong> — Catálogo de productos. Todos los derechos reservados.
+        </div>
+    </footer>
 
     <!-- Icono del carrito -->
     <div class="cart-icon" onclick="openCart()">
