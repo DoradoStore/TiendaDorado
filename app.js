@@ -691,7 +691,8 @@ window.openModal = function(productCardId) {
         key.toLowerCase().includes('vídeo')
     );
     const videoUrl = videoKeys.length > 0 ? productData.allData[videoKeys[0]] : null;
-    const embedVideoUrl = videoUrl ? convertYouTubeUrl(videoUrl) : null;
+    const isMp4 = videoUrl && /\.mp4($|\?)/i.test(videoUrl);
+    const embedVideoUrl = videoUrl && !isMp4 ? convertYouTubeUrl(videoUrl) : null;
 
     // Generar carrusel para el modal
     let modalCarouselHTML = '';
@@ -740,6 +741,11 @@ window.openModal = function(productCardId) {
         ${embedVideoUrl ? `
             <div class="modal-video">
                 <iframe src="${embedVideoUrl}?autoplay=0" allowfullscreen></iframe>
+            </div>
+        ` : ''}
+        ${isMp4 ? `
+            <div class="modal-video">
+                <video src="${videoUrl}" controls playsinline style="width:100%;border-radius:8px;background:#000"></video>
             </div>
         ` : ''}
         ${videoUrl && !embedVideoUrl ? `
