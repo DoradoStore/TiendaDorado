@@ -1386,10 +1386,23 @@ function renderBanners() {
     const hero = document.getElementById('heroBanner');
     if (!hero || !Array.isArray(banners) || banners.length === 0) return;
 
-    hero.innerHTML = banners.map((b, i) => `
-        <img src="${b.src || b.imagen || ''}" alt="${b.alt || ''}" class="${i === 0 ? 'active' : ''}">
-        ${b.link ? `<a href="${b.link}" target="_blank" rel="noopener"></a>` : ''}
-    `).join('');
+     const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    hero.innerHTML = banners.map((b, i) => {
+        const originalSrc = b.src || b.imagen || '';
+        // Si es móvil Y existe srcMobile con texto, usa srcMobile; si no, usa originalSrc
+        const imgSrc = (isMobile && b.srcMobile) ? b.srcMobile : originalSrc;
+
+        return `
+            <img 
+                src="${imgSrc}" 
+                alt="${b.alt || ''}" 
+                class="${i === 0 ? 'active' : ''}"
+                onerror="this.onerror=null; this.src='${originalSrc}';"
+            >
+            ${b.link ? `<a href="${b.link}" target="_blank" rel="noopener"></a>` : ''}
+        `;
+    }).join('');
 
     if (banners.length > 1) {
         const imgs = hero.querySelectorAll('img');

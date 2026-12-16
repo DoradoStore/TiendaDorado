@@ -686,9 +686,18 @@
         }
 
         @media (max-width: 900px) {
+            .hero {
+                margin: 20px auto 0;
+                padding: 0 15px;
+            }
+
             .hero-banner {
-                min-height: 120px;
-                max-height: 200px;
+                min-height: 150px;
+                max-height: 250px;
+                img {
+                    
+                    object-fit: scale-down;
+                }
             }
 
             .shop-layout {
