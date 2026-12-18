@@ -8,6 +8,7 @@
   {
     "src": "imagenes/banner-tecnologia.jpg",
     "alt": "Tecnología y Accesorios - Audio, video y gadgets",
+    "srcMobile": "imagenes/banner-tecnologia_mobile.jpeg",
     "categoria": "Tecnología y Accesorios"
   }
 ]
