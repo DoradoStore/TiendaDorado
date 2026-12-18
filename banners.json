@@ -4,5 +4,10 @@
     "alt": "Natural Roka - Frescura natural todo el día",
     "srcMobile": "imagenes/banner-natural-roka_mobile.jpeg",
     "categoria": "Natural Roka"
+  },
+  {
+    "src": "imagenes/banner-tecnologia.jpg",
+    "alt": "Tecnología y Accesorios - Audio, video y gadgets",
+    "categoria": "Tecnología y Accesorios"
   }
 ]
