@@ -1406,8 +1406,17 @@ function renderBanners() {
                 onerror="this.onerror=null; this.src='${originalSrc}';"
             >
             ${b.link ? `<a href="${b.link}" target="_blank" rel="noopener"></a>` : ''}
+            ${b.categoria ? `<a href="#" class="banner-cat" data-cat="${b.categoria}"></a>` : ''}
         `;
     }).join('');
+
+    // Banners que filtran categoría sin recargar la página
+    hero.querySelectorAll('a.banner-cat').forEach(a => {
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (window.selectCategory) window.selectCategory(a.dataset.cat);
+        });
+    });
 
     if (banners.length > 1) {
         const imgs = hero.querySelectorAll('img');
