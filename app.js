@@ -234,12 +234,17 @@ async function cargarDatos() {
 
         renderCategories();
 
-        // Restaurar categoría y búsqueda guardadas
+        // Restaurar categoría y búsqueda guardadas (el parámetro ?categoria= tiene prioridad)
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlCat = urlParams.get('categoria');
         const savedCat = localStorage.getItem('tiendaCat') || 'all';
         const savedSearch = localStorage.getItem('tiendaSearch') || '';
-        const catValida = [...categorySelect.options].some(o => o.value === savedCat) ? savedCat : 'all';
+        const opciones = [...categorySelect.options].map(o => o.value);
+        const catValida = opciones.includes(urlCat) ? urlCat
+            : (opciones.includes(savedCat) ? savedCat : 'all');
         if (catValida !== 'all' || savedSearch) {
             categorySelect.value = catValida;
+            try { localStorage.setItem('tiendaCat', catValida); } catch (err) {}
             searchInput.value = savedSearch;
             filterByCategory(catValida);
             setActiveCategory(catValida);

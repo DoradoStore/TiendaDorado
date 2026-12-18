@@ -2,6 +2,7 @@
   {
     "src": "imagenes/banner-natural-roka.jpg",
     "alt": "Natural Roka - Frescura natural todo el día",
-    "srcMobile": "imagenes/banner-natural-roka_mobile.jpeg"
+    "srcMobile": "imagenes/banner-natural-roka_mobile.jpeg",
+    "link": "?categoria=Natural%20Roka"
   }
 ]
