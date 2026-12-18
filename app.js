@@ -756,6 +756,17 @@ function convertYouTubeUrl(url) {
     return url;
 }
 
+// Escapar HTML para insertar datos del Sheet de forma segura
+function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // Función para abrir el modal
 window.openModal = function(productCardId) {
     const modal = document.getElementById('productModal');
@@ -818,10 +829,10 @@ window.openModal = function(productCardId) {
     // Generar HTML del modal
     modalBody.innerHTML = `
         ${modalCarouselHTML}
-        <span class="modal-category">${productData.category}</span>
-        <h2 class="modal-title">${productData.name}</h2>
-        ${productData.price ? `<div class="modal-price">${productData.price}</div>` : ''}
-        ${productData.description ? `<p class="modal-description">${productData.description}</p>` : ''}
+        <span class="modal-category">${escapeHtml(productData.category)}</span>
+        <h2 class="modal-title">${escapeHtml(productData.name)}</h2>
+        ${productData.price ? `<div class="modal-price">${escapeHtml(productData.price)}</div>` : ''}
+        ${productData.description ? `<p class="modal-description">${escapeHtml(productData.description)}</p>` : ''}
         ${embedVideoUrl ? `
             <div class="modal-video">
                 <iframe src="${embedVideoUrl}?autoplay=0" allowfullscreen></iframe>
