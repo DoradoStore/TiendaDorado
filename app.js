@@ -1466,3 +1466,17 @@ async function inicializar() {
 }
 
 inicializar();
+// Bloquear botón "atrás" en móviles: cierra el modal abierto y evita salir de la tienda
+(function() {
+    const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+    if (!isMobile || !window.history.pushState) return;
+    history.pushState(null, '', location.href);
+    window.addEventListener('popstate', function() {
+        ['productModal', 'cartModal', 'statsModal'].forEach(function(id) {
+            const m = document.getElementById(id);
+            if (m && m.style.display === 'block') m.style.display = 'none';
+        });
+        document.body.style.overflow = 'auto';
+        history.pushState(null, '', location.href);
+    });
+})();
