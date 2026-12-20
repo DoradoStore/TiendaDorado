@@ -1466,17 +1466,19 @@ async function inicializar() {
 }
 
 inicializar();
-// Bloquear botón "atrás" en móviles: cierra el modal abierto y evita salir de la tienda
-(function() {
-    const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
-    if (!isMobile || !window.history.pushState) return;
+// Bloquear botón "atrás" en móviles: cierra modales y evita salir
+if (window.history && window.history.pushState) {
     history.pushState(null, '', location.href);
-    window.addEventListener('popstate', function() {
+    window.addEventListener('popstate', function(e) {
+        var anyModal = false;
         ['productModal', 'cartModal', 'statsModal'].forEach(function(id) {
-            const m = document.getElementById(id);
-            if (m && m.style.display === 'block') m.style.display = 'none';
+            var m = document.getElementById(id);
+            if (m && m.style.display === 'block') {
+                m.style.display = 'none';
+                anyModal = true;
+            }
         });
         document.body.style.overflow = 'auto';
         history.pushState(null, '', location.href);
     });
-})();
+}
